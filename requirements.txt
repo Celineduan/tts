@@ -1,0 +1,20 @@
+# 芯片战略岗面试助手 - 依赖包
+
+# Web框架
+aiohttp>=3.8.0
+websockets>=11.0.0
+
+# HTTP客户端
+requests>=2.28.0
+aiohttp[speedups]>=3.8.0
+
+# 音频处理
+numpy>=1.24.0
+pyaudio>=0.2.13; platform_system!="Linux"
+
+# 工具库
+python-dateutil>=2.8.0
+
+# 可选：用于生产环境
+uvloop>=0.17.0; platform_system!="Windows"
+gunicorn>=20.1.0

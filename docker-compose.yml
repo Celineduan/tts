@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  chip-interview-assistant:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - XUNFEI_APPID=${XUNFEI_APPID}
+      - XUNFEI_API_KEY=${XUNFEI_API_KEY}
+      - XUNFEI_API_SECRET=${XUNFEI_API_SECRET}
+      - CLAUDE_API_KEY=${CLAUDE_API_KEY}
+      - HOST=0.0.0.0
+      - PORT=8080
+    volumes:
+      - ./config.py:/app/config.py:ro
+    restart: unless-stopped
+    # 如需使用麦克风设备，取消下面注释
+    # devices:
+    #   - /dev/snd:/dev/snd
